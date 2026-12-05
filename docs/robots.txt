@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Example: keep a folder of images out of Google Images
+# User-agent: Googlebot-Image
+# Disallow: /archive-images/
+
+Sitemap: https://lvboratory.com/sitemap.xml

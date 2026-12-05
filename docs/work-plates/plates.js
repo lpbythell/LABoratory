@@ -1,0 +1,103 @@
+const assetBase = new URL('.', document.currentScript.src);
+const sections = ['01-process','02-research','03-finished'];
+const labels = ['Process','Research plate','Finished work'];
+function button(label, action, title) {
+  const control = document.createElement('button');
+  control.type = 'button';
+  control.textContent = label;
+  control.setAttribute('aria-label', title || label);
+  control.addEventListener('click', action);
+  return control;
+}
+function sequence(files, name, render) {
+  const tray = document.createElement('span');
+  tray.className = 'tray';
+  let position = 0;
+  const counter = document.createElement('span');
+  counter.setAttribute('aria-live','polite');
+  function show(index) {
+    position = (index + files.length) % files.length;
+    counter.textContent = (position + 1) + ' / ' + files.length;
+    render(files[position],position);
+  }
+  if (files.length > 1) tray.append(button('←',()=>show(position-1),'Previous '+name),counter,button('→',()=>show(position+1),'Next '+name));
+  show(0);
+  return {tray, show};
+}
+for (const project of document.querySelectorAll('[data-project]')) {
+  const slug = project.dataset.project;
+  const name = project.querySelector('.project-title button span').textContent;
+  const notes = project.querySelector('.notes');
+  const toggle = project.querySelector('.project-title button');
+  notes.inert = true;
+  toggle.addEventListener('click',()=>{
+    const opened = notes.inert;
+    notes.inert = !opened;
+    notes.setAttribute('aria-hidden',String(!opened));
+    notes.parentElement.classList.toggle('reading',opened);
+    toggle.setAttribute('aria-expanded', String(opened));
+    toggle.querySelector('small').textContent = opened ? 'Close text −' : 'Project text +';
+  });
+  const rendered = document.createDocumentFragment();
+  sections.forEach((section,i)=>{
+    const files = window.workPlateImages[slug][section];
+    if (!files.length) return;
+    const fig = document.createElement('figure');
+    const label = i === 0 ? project.dataset.opening : labels[i];
+    const caption = document.createElement('figcaption');
+
+    if (files.length) {
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      const stage = document.createElement('button');
+      stage.className = 'frame';
+      stage.setAttribute('aria-label','Open '+name+' · '+label);
+      let current = 0;
+      function display(target,file,index) {
+        target.src = new URL(file, assetBase);
+        target.alt = name+' · '+label+' · '+file.split('/').pop().replace(/^\d+[-_]?/,'').replace(/\.[^.]+$/,'').replace(/-/g,' ');
+      }
+      const hint = document.createElement('span');
+      hint.className = 'research-label';
+      const descriptions = {
+        'lichen-clock': ['Stone specimen and collection label','Labelled pieces from the collection','Specimen cards in the archive drawer','Surface detail of a catalogued specimen'],
+        'sundby-portals': ['Faceted form on site','Yellow forms during assembly','Paired forms standing in the park'],
+        'two-rocks': ['Lichen-covered stone in hand','Suspension test in the studio','Stone held in a knotted sling']
+      };
+      const gallery = sequence(files,label,(file,index)=>{
+        current=index;
+        display(image,file,index);
+        const captions = descriptions[slug] || [];
+        hint.textContent = captions[index] || captions[0] || image.alt.split(' · ').pop();
+      });
+      stage.append(image);
+      stage.onclick = ()=>{
+        const dialog = document.createElement('dialog');
+        const heading = document.createElement('h2');
+        heading.textContent = name;
+        dialog.setAttribute('aria-label',heading.textContent);
+        const header = document.createElement('header');
+        header.append(heading,button('Close ×',()=>dialog.close()));
+        const large = document.createElement('img');
+        const detail = document.createElement('p');
+        const viewer = sequence(files,label,(file,index)=>{
+          display(large,file,index);
+          detail.textContent = descriptions[slug]?.[index] || large.alt.split(' · ').pop();
+        });
+        viewer.show(current);
+        dialog.append(header,large,viewer.tray);
+        if(i===1) dialog.append(detail);
+        if(i===1 && project.querySelector('.research-copy')) dialog.append(project.querySelector('.research-copy').content.cloneNode(true));
+        document.body.append(dialog);
+        dialog.addEventListener('close',()=>{dialog.remove();stage.focus()},{once:true});
+        dialog.showModal();
+      };
+      fig.append(stage);
+      if(i===1) fig.append(hint);
+      caption.append(gallery.tray);
+    }
+    if(files.length > 1) fig.append(caption);
+    rendered.append(fig);
+  });
+  project.querySelector('.plate').replaceChildren(rendered);
+}

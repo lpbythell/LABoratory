@@ -1,0 +1,33 @@
+/* Shared text navigation for the public pages and the archived sculpture entrance. */
+header.site-bar {
+  position: sticky;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  height: auto;
+  padding: 0 5vw;
+  border: 0;
+  background: #262925;
+  color: #fff;
+  font: 14px/1.3 Helvetica, Arial, sans-serif;
+}
+.site-bar nav { display:grid; grid-template-columns:max-content 3.1em max-content; align-items:center; column-gap:clamp(12px,2.5vw,36px); }
+.site-bar nav a:last-child { grid-column:3; }
+@media(max-width:420px){.site-bar nav{grid-template-columns:max-content min(5vw,3.1em) max-content;column-gap:8px}}
+.site-bar a { color: inherit; text-decoration: none; pointer-events: auto; padding-block: 12px; }
+.site-bar a:hover, .site-bar a:focus-visible { text-decoration: underline; text-underline-offset: .22em; }
+.site-bar .bar-brand { font-size: 17px; }
+.worlds-home header.site-bar { position: fixed; justify-content: flex-end; background: transparent; pointer-events: none; }
+.bloom-index { position: absolute; top: 16px; right: 5vw; z-index: 2; }
+@media (max-width: 520px) {
+  header.site-bar { font-size: 13px; padding-inline: 3vw; }
+}
+.site-bar img.lab-wordmark,footer img.lab-wordmark{width:112px;height:auto;display:inline-block;vertical-align:middle}
+footer img.lab-wordmark{width:85px;filter:invert(1)}
+
+header.site-bar .bar-brand{display:inline-grid;grid-template-columns:max-content max-content;grid-template-rows:auto;align-items:baseline;white-space:nowrap;column-gap:.026em;font:400 clamp(25px,3vw,38px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.06em;text-decoration:none}
+header.site-bar .bar-brand img{grid-area:1/1;height:.74em;width:1.94em;max-width:none;display:block}
+header.site-bar .bar-brand span{grid-area:1/2;font-size:.87em}
