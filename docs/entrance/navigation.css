@@ -31,3 +31,8 @@ footer img.lab-wordmark{width:85px;filter:invert(1)}
 header.site-bar .bar-brand{display:inline-grid;grid-template-columns:max-content max-content;grid-template-rows:auto;align-items:baseline;white-space:nowrap;column-gap:.026em;font:400 clamp(25px,3vw,38px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.06em;text-decoration:none}
 header.site-bar .bar-brand img{grid-area:1/1;height:.74em;width:1.94em;max-width:none;display:block}
 header.site-bar .bar-brand span{grid-area:1/2;font-size:.87em}
+
+/* Four-link bar on the content pages (the entrance keeps its own two-link rail). */
+.site-bar nav.full{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:clamp(14px,2.4vw,34px);row-gap:0}
+.site-bar nav.full a:last-child{grid-column:auto}
+@media(max-width:640px){header.site-bar{gap:12px}.site-bar nav.full{column-gap:12px;max-width:62%}.site-bar nav.full a{padding-block:6px}}
