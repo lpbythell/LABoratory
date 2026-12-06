@@ -41,30 +41,137 @@ window.workPlateImages = {
       "primitive-tools/01-process/03-axe.jpg"
     ],
     "02-research": [
-      "primitive-tools/02-research/01-vessel-detail.jpg",
+      "primitive-tools/02-research/01-axe-detail.jpg",
       "primitive-tools/02-research/02-adze-detail.jpg",
-      "primitive-tools/02-research/03-axe-detail.jpg"
+      "primitive-tools/02-research/03-vessel-detail.jpg"
     ],
-    "03-finished": [
-      "primitive-tools/03-finished/01-tool-1.jpg",
-      "primitive-tools/03-finished/02-tool-2.jpg",
-      "primitive-tools/03-finished/03-tool-3.jpg",
-      "primitive-tools/03-finished/04-tool-4.jpg"
+    "03-finished": [],
+    "pieces": [
+      {
+        "name": "Vessel",
+        "files": [
+          "primitive-tools/03-pieces/vessel/01-vessel-close.jpg",
+          "primitive-tools/03-pieces/vessel/02-vessel-with-glass-chamber.jpg",
+          "primitive-tools/03-pieces/vessel/03-uhrformen-installation.jpg"
+        ],
+        "place": "",
+        "materials": "Bronze, glass, algae, LED lights, steel, tardigrades, lichen, moss",
+        "dimensions": "",
+        "credit": "",
+        "text": [
+          "Tardigrades are born from the chambers and find their way through the circuit to a vessel in their likeness.",
+          "Tardigrades can expel the water from their bodies and enter a metabolic stasis called cryptobiosis. The vessel offers them latency and a natal transport.",
+          "I collected the tardigrades from samples of lichen and moss on Hampstead Heath and added them to the glass ovary system, to decant into the vessel made in their likeness."
+        ]
+      },
+      {
+        "name": "Adze",
+        "files": [
+          "primitive-tools/03-pieces/adze/01-adze-suspended.jpg",
+          "primitive-tools/03-pieces/adze/02-adze-close.jpg",
+          "primitive-tools/03-pieces/adze/03-anabaena-culture.jpg"
+        ],
+        "place": "",
+        "materials": "Aluminium, glass, cyanobacteria (Anabaena), LED lights, steel, Neolithic flint tool",
+        "dimensions": "",
+        "credit": "",
+        "text": [
+          "A ceremonial adze and the cyanobacterium Anabaena are entangled with each other, speaking of places we may never reach ourselves.",
+          "I cultured the cyanobacteria over two months and incubated them in the glass device. The drip mechanism was timed to run across the length of Uhrformen as a biological countdown."
+        ]
+      },
+      {
+        "name": "Axe",
+        "files": [
+          "primitive-tools/03-pieces/axe/01-axe-head-in-the-incubator.jpg",
+          "primitive-tools/03-pieces/axe/02-axe-close.jpg",
+          "primitive-tools/03-pieces/axe/03-axe-head-incubating.jpg"
+        ],
+        "place": "",
+        "materials": "Aluminium, knapped glass, Deinococcus radiodurans, sinew, birch tar, LED lights, steel, acrylic",
+        "dimensions": "",
+        "credit": "",
+        "text": [
+          "The Axe harbours Deinococcus radiodurans, a radiation-resistant bacterium discovered in irradiated pork. It is an anomaly: it can withstand radiation levels never encountered on Earth itself.",
+          "The Axe is about the relationships other organisms have with our technologies. These organisms sustain biological feats beyond our limits and may outlast us. How will our tools extend their reach, and the biological expansion of an agential Earth?",
+          "I incubated the bacteria onto the knapped glass axe head over a couple of months, then bound it to the aluminium shaft with deer sinew and birch tar, a technique used by early humans."
+        ]
+      }
     ]
   },
   "sundby-portals": {
     "01-process": [
-      "sundby-portals/01-process/01-working-on-the-sea-portal.jpg"
+      "sundby-portals/01-process/01-applying-eelgrass.jpg",
+      "sundby-portals/01-process/02-working-on-the-soil-portal.jpg",
+      "sundby-portals/01-process/03-sculpture-03.jpg",
+      "sundby-portals/01-process/04-working-on-the-sea-portal.jpg"
     ],
     "02-research": [
-      "sundby-portals/02-research/01-community-workshop-1.jpg",
-      "sundby-portals/02-research/02-community-workshop-2.jpg",
-      "sundby-portals/02-research/03-community-workshop-3.jpg"
+      "sundby-portals/02-research/01-making-the-sky-portal-in-the-workshop.jpg",
+      "sundby-portals/02-research/02-carving-the-soil-portal-on-site.jpg",
+      "sundby-portals/02-research/03-the-sky-portal-arriving-in-englandsparken.jpg",
+      "sundby-portals/02-research/04-the-sky-portal-going-up.jpg",
+      "sundby-portals/02-research/05-earth-pigments-for-the-painting-workshop.jpg",
+      "sundby-portals/02-research/06-painting-the-soil-portal.jpg",
+      "sundby-portals/02-research/07-residents-painting-the-soil-portal.jpg",
+      "sundby-portals/02-research/08-etched-glass-lenses-for-the-sky-portal.jpg",
+      "sundby-portals/02-research/09-the-sea-portal-frame-at-svfk.jpg"
     ],
-    "03-finished": [
-      "sundby-portals/03-finished/01-installation-1.jpg",
-      "sundby-portals/03-finished/02-installation-2.jpg",
-      "sundby-portals/03-finished/03-installation-3.jpg"
+    "03-finished": [],
+    "pieces": [
+      {
+        "name": "Sea",
+        "files": [
+          "sundby-portals/03-pieces/sea/01-sculpture-09.jpg",
+          "sundby-portals/03-pieces/sea/02-installation-2.jpg",
+          "sundby-portals/03-pieces/sea/03-sculpture-04.jpg",
+          "sundby-portals/03-pieces/sea/04-sculpture-07.jpg"
+        ],
+        "place": "Italiensvej, Amager, Copenhagen",
+        "materials": "Stainless steel, mild steel, enamel paint, dried eelgrass",
+        "dimensions": "45 × 260 × 70 cm (each)",
+        "credit": "Photographs by Robert Damisch and the artist",
+        "text": [
+          "The Sea portal uses dried eelgrass, a material with an interesting history in Denmark. On the island of Læsø it was used by the tonne to make roofs. The women of the island developed the technique, combining weaving and roping. It nearly disappeared after a global eelgrass blight in the 1920s, when reed thatching replaced it.",
+          "We learned the technique from Kirstin Lynga of SoulDK earlier in 2022. The steel structure gives the seaweed ropes a firm foundation, with a concave stainless steel mirror in each section reflecting the sculpture's surroundings near Amager Strand, at the end of Italiensvej.",
+          "We made the seaweed ropes and wove them onto the sculptures over a day in October 2022, sharing hot drinks and learning a traditional material craft together.",
+          "The seaweed will settle and mat over time, compacting towards the piece. Any section that needs replacing can be mended by tying new rope ends and twisting them onto the existing fibres. Eelgrass becomes self-adhesive when it is repeatedly exposed to the elements, which is what made it such a good weatherproof roof on Læsø."
+        ]
+      },
+      {
+        "name": "Sky",
+        "files": [
+          "sundby-portals/03-pieces/sky/01-sculpture-05.jpg",
+          "sundby-portals/03-pieces/sky/02-sculpture-07.jpg"
+        ],
+        "place": "Englandsparken, Amager, Copenhagen",
+        "materials": "Mild steel, galvanised steel, aluminium, glass, Douglas fir, linseed oil, pigment",
+        "dimensions": "60 × 270 × 70 cm (each)",
+        "credit": "Photographs by Robert Damisch and the artist",
+        "text": [
+          "The Sky portal in Englandsparken is made from reclaimed Douglas fir sealed with linseed pigments, with etched apertures for looking out over the park.",
+          "The sculpture invites visitors into the park. Its rotating segments turn to frame parts of the surrounding environment through glass lenses etched by residents of Sundby. We made 36 lenses over a one-day workshop in October 2022, each one showing something from the park and the creative expression of the person who made it.",
+          "The wood is Douglas fir offcuts donated by Dinesen and the Bank of Materials in Aarhus, with special thanks to Hans Peter Dinesen. We recut and assembled it at Statens Værksteder for Kunst and finished it in a naturally safe linseed oil made by LinolieDK.",
+          "The rotating segments made this one of the more challenging pieces to produce. Special thanks to Konrad Milosz and Costin Simion for their technical support."
+        ]
+      },
+      {
+        "name": "Soil",
+        "files": [
+          "sundby-portals/03-pieces/soil/01-installation-3.jpg",
+          "sundby-portals/03-pieces/soil/02-sculpture-06.jpg",
+          "sundby-portals/03-pieces/soil/03-sculpture-10.jpg"
+        ],
+        "place": "Phillipsparken, Amager, Copenhagen",
+        "materials": "Galvanised steel, mild steel, hempcrete, chalk, earth pigments",
+        "dimensions": "70 × 270 × 70 cm",
+        "credit": "Photographs by Robert Damisch and the artist",
+        "text": [
+          "The Soil portal was the last sculpture to be installed. It stands at the entrance to the rose garden in Phillipsparken and was made on site from hempcrete supplied by Havens Hænder in Copenhagen. Hempcrete is a low-carbon alternative to concrete: much lighter, still structural, and the hemp draws carbon from the atmosphere as it grows.",
+          "We carved the forms by hand and coated them in a chalk finish used on some of Copenhagen's older buildings. Residents then painted the sculptures with earth pigments in a day-long Neolithic painting workshop in October 2022.",
+          "It was fantastic to see so many local people and their children stop by to add to it as they went about their day."
+        ]
+      }
     ]
   },
   "three-body-arch": {

@@ -61,7 +61,6 @@ for (const project of document.querySelectorAll('[data-project]')) {
       hint.className = 'research-label';
       const descriptions = {
         'lichen-clock': ['Stone specimen and collection label','Labelled pieces from the collection','Specimen cards in the archive drawer','Surface detail of a catalogued specimen'],
-        'sundby-portals': ['Faceted form on site','Yellow forms during assembly','Paired forms standing in the park'],
         'two-rocks': ['Lichen-covered stone in hand','Suspension test in the studio','Stone held in a knotted sling']
       };
       const gallery = sequence(files,label,(file,index)=>{
@@ -99,5 +98,70 @@ for (const project of document.querySelectorAll('[data-project]')) {
     if(files.length > 1) fig.append(caption);
     rendered.append(fig);
   });
+  const pieces = window.workPlateImages[slug].pieces;
+  if (pieces && pieces.length) {
+    project.querySelector('.spread').classList.add('has-pieces');
+    const row = document.createElement('div');
+    row.className = 'pieces';
+    row.style.setProperty('--pieces', pieces.length);
+    for (const piece of pieces) {
+      if (!piece.files.length) continue;
+      const fig = document.createElement('figure');
+      const stage = document.createElement('button');
+      stage.className = 'frame';
+      stage.setAttribute('aria-label','Open '+piece.name+' · images and text');
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      stage.append(image);
+      let current = 0;
+      const show = (target,file,index)=>{
+        target.src = new URL(file, assetBase);
+        target.alt = name+' · '+piece.name+' · '+(index+1)+' of '+piece.files.length;
+      };
+      const gallery = sequence(piece.files,piece.name,(file,index)=>{current=index;show(image,file,index)});
+      const open = ()=>{
+        const dialog = document.createElement('dialog');
+        dialog.className = 'piece-dialog';
+        const heading = document.createElement('h2');
+        heading.textContent = piece.name;
+        const small = document.createElement('small');
+        small.textContent = name;
+        heading.prepend(small);
+        dialog.setAttribute('aria-label',name+' · '+piece.name);
+        const header = document.createElement('header');
+        header.append(heading,button('Close ×',()=>dialog.close()));
+        const large = document.createElement('img');
+        const viewer = sequence(piece.files,piece.name,(file,index)=>show(large,file,index));
+        viewer.show(current);
+        const text = document.createElement('div');
+        text.className = 'piece-text';
+        const facts = document.createElement('dl');
+        for (const [label,value] of [['Site',piece.place],['Materials',piece.materials],['Dimensions',piece.dimensions]]) {
+          if (!value) continue;
+          const dt = document.createElement('dt'); dt.textContent = label;
+          const dd = document.createElement('dd'); dd.textContent = value;
+          facts.append(dt,dd);
+        }
+        if (facts.children.length) text.append(facts);
+        for (const para of piece.text) { const p = document.createElement('p'); p.textContent = para; text.append(p); }
+        if (piece.credit) { const p = document.createElement('p'); p.className = 'credit'; p.textContent = piece.credit; text.append(p); }
+        const pictures = document.createElement('div');
+        pictures.className = 'piece-pictures';
+        pictures.append(large,viewer.tray);
+        dialog.append(header,pictures,text);
+        document.body.append(dialog);
+        dialog.addEventListener('close',()=>{dialog.remove();stage.focus()},{once:true});
+        dialog.showModal();
+      };
+      stage.onclick = open;
+      const caption = document.createElement('figcaption');
+      const title = button(piece.name+' +',open,'Read about '+piece.name);
+      title.className = 'piece-title';
+      caption.append(title,gallery.tray);
+      fig.append(stage,caption);
+      row.append(fig);
+    }
+    rendered.append(row);
+  }
   project.querySelector('.plate').replaceChildren(rendered);
 }
