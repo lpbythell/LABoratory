@@ -72,12 +72,8 @@ footer{padding:1.5rem 3vw;border-top:1px solid #ddd}
 .material-strip:hover span,.material-strip:focus-visible span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
 #sea,#sky{scroll-margin-top:5rem}
 
-/* Works made of several pieces (Sundby Portals, Primitive Tools): one portrait column per piece beside the square */
-.spread.has-pieces{grid-template-columns:minmax(0,.67fr) minmax(0,.33fr) minmax(0,.33fr) minmax(0,.33fr) minmax(0,1.4fr)}
-.has-pieces .notes{grid-area:1/1/2/3}
-.has-pieces .plate>figure:first-child{grid-area:1/3/2/6}
-.has-pieces .plate>figure:nth-child(2){grid-area:2/2/3/4;transform:none}
-.pieces{grid-area:2/4/3/6;display:grid;grid-template-columns:repeat(var(--pieces,3),minmax(0,1fr));gap:clamp(9px,1vw,17px)}
+/* Works made of several pieces (Sundby Portals, Primitive Tools): one portrait column per piece under the opening frame */
+.pieces{grid-area:2/2/3/4;display:grid;grid-template-columns:repeat(var(--pieces,3),minmax(0,1fr));gap:clamp(9px,1vw,17px)}
 .pieces figure{margin:0;min-width:0}
 .pieces img{display:block;width:100%;height:auto;aspect-ratio:var(--piece-ratio,2/3);object-fit:cover;object-position:var(--piece-focus,50% 50%)}
 .pieces figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:.3rem;font-size:.82rem}
@@ -97,9 +93,7 @@ footer{padding:1.5rem 3vw;border-top:1px solid #ddd}
 .piece-text p{margin:0 0 .9rem}
 .piece-text .credit{color:#666;font-size:.82rem}
 @media(max-width:650px){
- .spread.has-pieces{grid-template-columns:minmax(0,.57fr) minmax(0,.28fr) minmax(0,.31fr) minmax(0,.31fr) minmax(0,1fr)}
- .pieces{grid-area:3/1/4/6;margin-top:.4rem;gap:6px}
- .has-pieces .plate>figure:nth-child(2){grid-area:2/2/3/4}
+ .pieces{grid-area:2/1/3/4;margin-top:.2rem;gap:6px}
  .pieces figcaption{flex-direction:column;align-items:flex-start;font-size:.75rem}
  .piece-dialog[open]{display:block;overflow:auto}
  .piece-dialog .piece-pictures img{height:52vh}

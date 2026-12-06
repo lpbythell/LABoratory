@@ -38,13 +38,12 @@ window.workPlateImages = {
     "01-process": [
       "primitive-tools/01-process/01-vessel.jpg",
       "primitive-tools/01-process/02-adze.jpg",
-      "primitive-tools/01-process/03-axe.jpg"
+      "primitive-tools/01-process/03-axe.jpg",
+      "primitive-tools/01-process/04-axe-detail.jpg",
+      "primitive-tools/01-process/05-adze-detail.jpg",
+      "primitive-tools/01-process/06-vessel-detail.jpg"
     ],
-    "02-research": [
-      "primitive-tools/02-research/01-axe-detail.jpg",
-      "primitive-tools/02-research/02-adze-detail.jpg",
-      "primitive-tools/02-research/03-vessel-detail.jpg"
-    ],
+    "02-research": [],
     "03-finished": [],
     "pieces": [
       {
@@ -104,19 +103,18 @@ window.workPlateImages = {
       "sundby-portals/01-process/01-applying-eelgrass.jpg",
       "sundby-portals/01-process/02-working-on-the-soil-portal.jpg",
       "sundby-portals/01-process/03-sculpture-03.jpg",
-      "sundby-portals/01-process/04-working-on-the-sea-portal.jpg"
+      "sundby-portals/01-process/04-working-on-the-sea-portal.jpg",
+      "sundby-portals/01-process/05-making-the-sky-portal-in-the-workshop.jpg",
+      "sundby-portals/01-process/06-carving-the-soil-portal-on-site.jpg",
+      "sundby-portals/01-process/07-the-sky-portal-arriving-in-englandsparken.jpg",
+      "sundby-portals/01-process/08-the-sky-portal-going-up.jpg",
+      "sundby-portals/01-process/09-earth-pigments-for-the-painting-workshop.jpg",
+      "sundby-portals/01-process/10-painting-the-soil-portal.jpg",
+      "sundby-portals/01-process/11-residents-painting-the-soil-portal.jpg",
+      "sundby-portals/01-process/12-etched-glass-lenses-for-the-sky-portal.jpg",
+      "sundby-portals/01-process/13-the-sea-portal-frame-at-svfk.jpg"
     ],
-    "02-research": [
-      "sundby-portals/02-research/01-making-the-sky-portal-in-the-workshop.jpg",
-      "sundby-portals/02-research/02-carving-the-soil-portal-on-site.jpg",
-      "sundby-portals/02-research/03-the-sky-portal-arriving-in-englandsparken.jpg",
-      "sundby-portals/02-research/04-the-sky-portal-going-up.jpg",
-      "sundby-portals/02-research/05-earth-pigments-for-the-painting-workshop.jpg",
-      "sundby-portals/02-research/06-painting-the-soil-portal.jpg",
-      "sundby-portals/02-research/07-residents-painting-the-soil-portal.jpg",
-      "sundby-portals/02-research/08-etched-glass-lenses-for-the-sky-portal.jpg",
-      "sundby-portals/02-research/09-the-sea-portal-frame-at-svfk.jpg"
-    ],
+    "02-research": [],
     "03-finished": [],
     "pieces": [
       {
