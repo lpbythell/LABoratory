@@ -99,3 +99,5 @@ footer{padding:1.5rem 3vw;border-top:1px solid #ddd}
  .piece-dialog .piece-pictures img{height:52vh}
  .piece-text{max-height:none;margin-top:1rem}
 }
+
+.research-label:empty{display:none}

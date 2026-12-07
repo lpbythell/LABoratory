@@ -60,14 +60,19 @@ for (const project of document.querySelectorAll('[data-project]')) {
       const hint = document.createElement('span');
       hint.className = 'research-label';
       const descriptions = {
-        'lichen-clock': ['Stone specimen and collection label','Labelled pieces from the collection','Specimen cards in the archive drawer','Surface detail of a catalogued specimen'],
-        'two-rocks': ['Lichen-covered stone in hand','Suspension test in the studio','Stone held in a knotted sling']
+        'specimen-and-label':'Stone specimen and collection label','research-1':'Labelled pieces from the collection','research-2':'Specimen cards in the archive drawer','research-3':'Surface detail of a catalogued specimen',
+        'development-2':'Lichen-covered stone in hand','development-3':'Suspension test in the studio','development-4':'Stone held in a knotted sling'
+      };
+      const labelFor = file => {
+        const stem = file.split('/').pop().replace(/\.[^.]+$/,'').replace(/^\d+[-_]?/,'');
+        if (descriptions[stem]) return descriptions[stem];
+        if (/^(img|image|dsc|screenshot|photo|[0-9a-f]{8})/i.test(stem) || /\d{3,}/.test(stem)) return '';
+        return stem.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
       };
       const gallery = sequence(files,label,(file,index)=>{
         current=index;
         display(image,file,index);
-        const captions = descriptions[slug] || [];
-        hint.textContent = captions[index] || captions[0] || image.alt.split(' · ').pop();
+        hint.textContent = labelFor(file);
       });
       stage.append(image);
       stage.onclick = ()=>{
@@ -81,7 +86,7 @@ for (const project of document.querySelectorAll('[data-project]')) {
         const detail = document.createElement('p');
         const viewer = sequence(files,label,(file,index)=>{
           display(large,file,index);
-          detail.textContent = descriptions[slug]?.[index] || large.alt.split(' · ').pop();
+          detail.textContent = labelFor(file);
         });
         viewer.show(current);
         dialog.append(header,large,viewer.tray);

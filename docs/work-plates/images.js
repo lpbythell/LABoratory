@@ -11,18 +11,39 @@ window.workPlateImages = {
   },
   "lichen-clock": {
     "01-process": [
-      "lichen-clock/01-process/01-boulder-extraction.jpg"
+      "lichen-clock/01-process/01-boulder-extraction.jpg",
+      "lichen-clock/01-process/02-4ab94973-ed42-4bf9-96ee-52cb4630eb45.jpg",
+      "lichen-clock/01-process/03-52ded666-fefa-4258-9781-39eecc93c327.jpg",
+      "lichen-clock/01-process/04-img-0305.jpg",
+      "lichen-clock/01-process/05-img-5249.jpg",
+      "lichen-clock/01-process/06-img-5410.jpg",
+      "lichen-clock/01-process/07-img-5735.jpg",
+      "lichen-clock/01-process/08-img-5840.jpg",
+      "lichen-clock/01-process/09-img-7983.jpg"
     ],
     "02-research": [
       "lichen-clock/02-research/01-specimen-and-label.jpg",
-      "lichen-clock/02-research/02-research-1.jpg",
-      "lichen-clock/02-research/03-research-2.jpg",
-      "lichen-clock/02-research/04-research-3.jpg"
+      "lichen-clock/02-research/02-research-2.jpg",
+      "lichen-clock/02-research/03-research-3.jpg",
+      "lichen-clock/02-research/04-24685ddd-fbb3-419d-8192-3b2c3d9c0972.jpg",
+      "lichen-clock/02-research/05-img-1623.jpg",
+      "lichen-clock/02-research/06-img-1634.jpg",
+      "lichen-clock/02-research/07-img-8163.jpg",
+      "lichen-clock/02-research/08-img-9309.jpg",
+      "lichen-clock/02-research/09-img-9340.jpg",
+      "lichen-clock/02-research/10-img-9348.jpg",
+      "lichen-clock/02-research/11-image-freemodeacquisition-25.jpg",
+      "lichen-clock/02-research/12-image-freemodeacquisition-36.jpg"
     ],
     "03-finished": [
       "lichen-clock/03-finished/01-martigny.jpg",
       "lichen-clock/03-finished/02-installation-1.jpg",
-      "lichen-clock/03-finished/03-installation-2.jpg"
+      "lichen-clock/03-finished/03-closeup3.jpg",
+      "lichen-clock/03-finished/04-sculpturelouis-alderson-bythell-2023-florencezufferey-2.jpg",
+      "lichen-clock/03-finished/05-sculpturelouis-alderson-bythell-2023-florencezufferey-9.jpg",
+      "lichen-clock/03-finished/06-websculpturelouis-alderson-bythell-2023-florencezufferey-1.jpg",
+      "lichen-clock/03-finished/07-websculpturelouis-alderson-bythell-2023-florencezufferey-2.jpg",
+      "lichen-clock/03-finished/08-websculpturelouis-alderson-bythell-2023-florencezufferey-5.jpg"
     ]
   },
   "low-arch": {
@@ -128,15 +149,15 @@ window.workPlateImages = {
           "sundby-portals/03-pieces/sea/03-sculpture-04.jpg",
           "sundby-portals/03-pieces/sea/04-sculpture-07.jpg"
         ],
-        "place": "Italiensvej, Amager, Copenhagen",
-        "materials": "Stainless steel, mild steel, enamel paint, dried eelgrass",
-        "dimensions": "45 × 260 × 70 cm (each)",
-        "credit": "Photographs by Robert Damisch and the artist",
+        "place": "Italiensvej, Amager, Copenhagen.",
+        "materials": "Stainless Steel, Mild Steel, Enamel Paint, Dried Seaweed",
+        "dimensions": "45 x 260 x 70 cm (Both)",
+        "credit": "Photographs by Robert Damisch and Artist.",
         "text": [
-          "The Sea portal uses dried eelgrass, a material with an interesting history in Denmark. On the island of Læsø it was used by the tonne to make roofs. The women of the island developed the technique, combining weaving and roping. It nearly disappeared after a global eelgrass blight in the 1920s, when reed thatching replaced it.",
-          "We learned the technique from Kirstin Lynga of SoulDK earlier in 2022. The steel structure gives the seaweed ropes a firm foundation, with a concave stainless steel mirror in each section reflecting the sculpture's surroundings near Amager Strand, at the end of Italiensvej.",
-          "We made the seaweed ropes and wove them onto the sculptures over a day in October 2022, sharing hot drinks and learning a traditional material craft together.",
-          "The seaweed will settle and mat over time, compacting towards the piece. Any section that needs replacing can be mended by tying new rope ends and twisting them onto the existing fibres. Eelgrass becomes self-adhesive when it is repeatedly exposed to the elements, which is what made it such a good weatherproof roof on Læsø."
+          "The 'Sea Portal' used dried eelgrass, a material that has an interesting history in Denmark. Most notably on the island of Læsø where it was used in the tonnes to create roofs. The technique was developed by the women of the island combining weaving and roping methods. Interestingly, the technique nearly disappeared due to a global kelp blight in the 1920’s and the replacement with the more common reed thatching technique.",
+          "We learned the technique from Kirstin Lynga of SoulDK earlier in 2022. The steel structure was created to give a good foundation to support the seaweed ropes, with a concave stainless steel mirror incorporated into each section to reflect the sculptures environment near Amager Strand just at the end of Italiensvej.",
+          "We created the seaweed ropes and wove them onto the sculptures over a day in October 2022, sharing hot drinks and learning traditional material craft skills together.",
+          "The seaweed is intended to settle and matt further over time, becoming more compacted towards the piece, any sections that need replacing can be mended easily by tying new rope ends and twisting them onto the existing fibres, kelp has some interesting self adhesive properties when repetedly exposed to the elements, which is what originaly made it a great solution to creating weatherproof roofs on the island of Læso."
         ]
       },
       {
@@ -145,15 +166,17 @@ window.workPlateImages = {
           "sundby-portals/03-pieces/sky/01-sculpture-05.jpg",
           "sundby-portals/03-pieces/sky/02-sculpture-07.jpg"
         ],
-        "place": "Englandsparken, Amager, Copenhagen",
-        "materials": "Mild steel, galvanised steel, aluminium, glass, Douglas fir, linseed oil, pigment",
-        "dimensions": "60 × 270 × 70 cm (each)",
-        "credit": "Photographs by Robert Damisch and the artist",
+        "place": "Englandsparken, Amager, Copenhagen.",
+        "materials": "Mild Steel, Glavanized Steel, Aluminium, Glass, Douglas Fir, Linseed Oil, Pigment",
+        "dimensions": "60 x 270 x 70 cm (Both)",
+        "credit": "Photographs by Robert Damisch and Artist.",
         "text": [
-          "The Sky portal in Englandsparken is made from reclaimed Douglas fir sealed with linseed pigments, with etched apertures for looking out over the park.",
-          "The sculpture invites visitors into the park. Its rotating segments turn to frame parts of the surrounding environment through glass lenses etched by residents of Sundby. We made 36 lenses over a one-day workshop in October 2022, each one showing something from the park and the creative expression of the person who made it.",
-          "The wood is Douglas fir offcuts donated by Dinesen and the Bank of Materials in Aarhus, with special thanks to Hans Peter Dinesen. We recut and assembled it at Statens Værksteder for Kunst and finished it in a naturally safe linseed oil made by LinolieDK.",
-          "The rotating segments made this one of the more challenging pieces to produce. Special thanks to Konrad Milosz and Costin Simion for their technical support."
+          "The Sky portal in Englandsparken uses reclaimed Douglas Fir sealed with linseed pigments, with etched apartures to view the park.",
+          "This is the second sculpture for ‘Sundby Portals’.",
+          "The sculpture invites visitors into the park, the rotating segments can be used to view areas of the surrounding environment through the etched lenses created by residents of Sundby. These glass lenses were made over a one day workshop in October 2022. 36 lenses were created in total, each representing something from within the park and the creative expression of the workshop participants.",
+          "The sculpture is finished in a naturally safe linseed oil produced by LinolieDK.",
+          "The wooden components for this sculpture are made from Douglas Fir offcuts that were donated by Dinesen and the Bank of Materials in Aarhus, with special thanks to Hans Peter Dinesen for your support with this. The wood was then recut and assembled at Statens Værksteder for Kunst.",
+          "This was one of the more challenging pieces to produce as it incorporates rotating segments so that views around the park can be adjusted. A special thanks to Konrad Milosz and Costin Simion for your technical support on this work."
         ]
       },
       {
@@ -163,14 +186,14 @@ window.workPlateImages = {
           "sundby-portals/03-pieces/soil/02-sculpture-06.jpg",
           "sundby-portals/03-pieces/soil/03-sculpture-10.jpg"
         ],
-        "place": "Phillipsparken, Amager, Copenhagen",
-        "materials": "Galvanised steel, mild steel, hempcrete, chalk, earth pigments",
-        "dimensions": "70 × 270 × 70 cm",
-        "credit": "Photographs by Robert Damisch and the artist",
+        "place": "Phillipsparken, Amager, Copenhagen.",
+        "materials": "Galvanized Steel, Mild Steel, Hempcrete, Chalk, Earth Pigments",
+        "dimensions": "70 x 270 x 70 cm",
+        "credit": "Photographs by Robert Damisch and Artist.",
         "text": [
-          "The Soil portal was the last sculpture to be installed. It stands at the entrance to the rose garden in Phillipsparken and was made on site from hempcrete supplied by Havens Hænder in Copenhagen. Hempcrete is a low-carbon alternative to concrete: much lighter, still structural, and the hemp draws carbon from the atmosphere as it grows.",
-          "We carved the forms by hand and coated them in a chalk finish used on some of Copenhagen's older buildings. Residents then painted the sculptures with earth pigments in a day-long Neolithic painting workshop in October 2022.",
-          "It was fantastic to see so many local people and their children stop by to add to it as they went about their day."
+          "The Soil portal was the final sculpture to be installed. It sits at the entrance to Phillipsparken in Amager in the rose garden. This work was produced at site, and is made from Hempcrete, supplied by Havens Hænder in Copenhagen. Hempcrete is a low carbon alternative to the use of concrete, it is much more lightweight and has structural capabilities. The hemp, whilst growing embodies carbon from the atmosphere. This was then coated in a chalk finish often used in some of the more historic buildings in Copenhagen.",
+          "These sculptures were hand carved and the chalk coating was then applied. We then encouraged residents who attended the day-long workshop in October 2022 to paint the sculptures using earth pigments in a 'Neolithic Painting Workshop'.",
+          "It was fantastic to see so many local people and their children stopping by to contribute as they went about their days."
         ]
       }
     ]
