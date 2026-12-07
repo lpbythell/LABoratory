@@ -32,7 +32,16 @@ header.site-bar .bar-brand{display:inline-grid;grid-template-columns:max-content
 header.site-bar .bar-brand img{grid-area:1/1;height:.74em;width:1.94em;max-width:none;display:block}
 header.site-bar .bar-brand span{grid-area:1/2;font-size:.87em}
 
-/* Four-link bar on the content pages (the entrance keeps its own two-link rail). */
-.site-bar nav.full{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:clamp(14px,2.4vw,34px);row-gap:0}
-.site-bar nav.full a:last-child{grid-column:auto}
-@media(max-width:640px){header.site-bar{gap:12px}.site-bar nav.full{column-gap:12px;max-width:62%}.site-bar nav.full a{padding-block:6px}}
+/* Content navigation only. The entrance rail is separate. */
+header.site-bar:has(nav.full){height:auto;gap:12px;padding-block:8px}
+.site-bar nav.full{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 clamp(12px,2vw,32px)}
+.site-bar nav.full a{white-space:nowrap;padding-block:8px}
+@media(max-width:860px){
+header.site-bar:has(nav.full){flex-direction:column;gap:4px;padding:9px 3vw 6px}
+header.site-bar nav.full{justify-content:center;gap:0 14px;font-size:13px;max-width:100%}
+header.site-bar nav.full a{padding-block:5px}
+}
+@media(max-width:540px){
+header.site-bar nav.full{display:grid;grid-template-columns:repeat(3,max-content);justify-items:center;column-gap:clamp(9px,3vw,18px);font-size:clamp(11px,3.2vw,13px)}
+header.site-bar nav.full a:last-child{grid-column:auto}
+}
