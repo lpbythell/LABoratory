@@ -55,7 +55,7 @@ window.workPlateImages = {
         ],
         "place": "",
         "materials": "Bronze, glass, algae, LED lights, steel, tardigrades, lichen, moss",
-        "dimensions": "",
+        "dimensions": "approx. 230 × 60 cm, installed on its steel stand",
         "credit": "",
         "text": [
           "Tardigrades are born from the chambers and find their way through the circuit to a vessel in their likeness.",
@@ -72,7 +72,7 @@ window.workPlateImages = {
         ],
         "place": "",
         "materials": "Aluminium, glass, cyanobacteria (Anabaena), LED lights, steel, Neolithic flint tool",
-        "dimensions": "",
+        "dimensions": "approx. 230 × 60 cm, installed on its steel stand",
         "credit": "",
         "text": [
           "A ceremonial adze and the cyanobacterium Anabaena are entangled with each other, speaking of places we may never reach ourselves.",
@@ -88,7 +88,7 @@ window.workPlateImages = {
         ],
         "place": "",
         "materials": "Aluminium, knapped glass, Deinococcus radiodurans, sinew, birch tar, LED lights, steel, acrylic",
-        "dimensions": "",
+        "dimensions": "approx. 120 × 30 cm, in its display case",
         "credit": "",
         "text": [
           "The Axe harbours Deinococcus radiodurans, a radiation-resistant bacterium discovered in irradiated pork. It is an anomaly: it can withstand radiation levels never encountered on Earth itself.",
