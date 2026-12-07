@@ -54,13 +54,14 @@ window.workPlateImages = {
           "primitive-tools/03-pieces/vessel/03-uhrformen-installation.jpg"
         ],
         "place": "",
-        "materials": "Bronze, glass, algae, LED lights, steel, tardigrades, lichen, moss",
+        "materials": "Bronze, Glass, Algae, LED lights, Steel, Tardigrade, Lichen, Moss",
         "dimensions": "approx. 230 × 60 cm, installed on its steel stand",
         "credit": "",
         "text": [
-          "Tardigrades are born from the chambers and find their way through the circuit to a vessel in their likeness.",
-          "Tardigrades can expel the water from their bodies and enter a metabolic stasis called cryptobiosis. The vessel offers them latency and a natal transport.",
-          "I collected the tardigrades from samples of lichen and moss on Hampstead Heath and added them to the glass ovary system, to decant into the vessel made in their likeness."
+          "Vessel - ‘Tardigrades’ are birthed by the chambers and find their way through the circuit to a vessel in their likeness.",
+          "Tardigrades are able to expel water from themselves, entering a period of metabolic stasis called cryptobiosis, the vessel offers a latency and a natal transport to these beings.",
+          "From the series ‘Primitive Tools of Superorganism Earth’ – a series of tools inspired by Neolithic artefacts, a period that triggered the biological curation of the Earth through the cultural practice of Farming. Each tool incubates a type of Extremophile organism.",
+          "The tardigrades were collected from samples of lichen and moss extracted from Hampstead Heath, these were then added to the glass ovary system to decant into the vessel in the tardigrade likeness."
         ]
       },
       {
@@ -71,12 +72,14 @@ window.workPlateImages = {
           "primitive-tools/03-pieces/adze/03-anabaena-culture.jpg"
         ],
         "place": "",
-        "materials": "Aluminium, glass, cyanobacteria (Anabaena), LED lights, steel, Neolithic flint tool",
+        "materials": "Aluminium, Glass, Cyanobacteria - Anabena, LED lights, Steel, Neolithic Flint Tool",
         "dimensions": "approx. 230 × 60 cm, installed on its steel stand",
         "credit": "",
         "text": [
-          "A ceremonial adze and the cyanobacterium Anabaena are entangled with each other, speaking of places we may never reach ourselves.",
-          "I cultured the cyanobacteria over two months and incubated them in the glass device. The drip mechanism was timed to run across the length of Uhrformen as a biological countdown."
+          "Adze - from the series ‘Primitive Tools of Superorganism Earth’ – a series of tools inspired by Neolithic artefacts, a period that triggered the biological curation of the Earth through the cultural practice of Farming. Each tool incubates a type of Extremophile organism.",
+          "A ceremonial Adze and the Cyanobacteria ‘Anabena’ are entangled with each other. Speaking of places we ourselves may never reach.",
+          "‘These organisms may outlast us, and through these tools expand the biological reach of the an agential Earth.’",
+          "The Cyanobacteria was cultured over a period of two months and was incubated in the glass device. The drip mechanism was timed to progress over the duration of the Uhrformen show as a biological countdown."
         ]
       },
       {
@@ -87,13 +90,13 @@ window.workPlateImages = {
           "primitive-tools/03-pieces/axe/03-axe-head-incubating.jpg"
         ],
         "place": "",
-        "materials": "Aluminium, knapped glass, Deinococcus radiodurans, sinew, birch tar, LED lights, steel, acrylic",
+        "materials": "Aluminium, Knapped Glass, Deinococcus Radiodurans, Sinew, Birch Tar, LED lights, Steel, Acrylic.",
         "dimensions": "approx. 120 × 30 cm, in its display case",
         "credit": "",
         "text": [
-          "The Axe harbours Deinococcus radiodurans, a radiation-resistant bacterium discovered in irradiated pork. It is an anomaly: it can withstand radiation levels never encountered on Earth itself.",
-          "The Axe is about the relationships other organisms have with our technologies. These organisms sustain biological feats beyond our limits and may outlast us. How will our tools extend their reach, and the biological expansion of an agential Earth?",
-          "I incubated the bacteria onto the knapped glass axe head over a couple of months, then bound it to the aluminium shaft with deer sinew and birch tar, a technique used by early humans."
+          "Axe - harbours a bacteria called Deinococcus Radiodurans, a radiation resistant bacteria discovered in irradiated pork meat. The bacteria is an anomaly on Earth, being able to withstand radiation levels that would never be encountered on the Earth itself.",
+          "The Axe speaks about the relationships that other living organisms have with our technologies, these organisms can sustain biological feats beyond our own limitations and may outlast us, how will our tools extend not only their reach, but the biological expansion of an agential Earth?",
+          "The Deinococcus Radiodurans was incubated onto the knapped glass axe head over a couple of months and was connected to the aluminium shaft using deer sinew and birch tar, a technique used by early humans."
         ]
       }
     ]
