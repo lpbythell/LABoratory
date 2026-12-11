@@ -101,3 +101,29 @@ footer{padding:1.5rem 3vw;border-top:1px solid #ddd}
 }
 
 .research-label:empty{display:none}
+
+/* Frames follow the photos (plates.js sets --ratio from each frame's first image and data-lead from the lead's shape) */
+.spread[data-lead] .plate figure[data-slot]{transform:none;width:min(100%,calc(var(--cap,70svh) * var(--ratio)));justify-self:start}
+.spread[data-lead] .plate figure[data-slot] :is(img,.empty){aspect-ratio:var(--ratio);object-fit:cover;object-position:var(--focus,50% 50%)}
+.spread[data-lead] .plate figure[data-slot] img.off-shape{object-fit:contain;background:#f4f4f2}
+.spread[data-lead="landscape"] .plate figure[data-slot="lead"]{grid-area:1/2/2/4;width:100%}
+.spread[data-lead="landscape"] .plate figure[data-slot="lead"] :is(img,.empty){aspect-ratio:var(--opening-ratio,var(--ratio));object-position:var(--opening-focus,50% 50%)}
+.spread[data-lead="landscape"] .plate figure[data-slot="small"]{grid-area:2/2;transform:translateX(-50%);width:min(100%,calc(46svh * var(--ratio)))}
+.spread[data-lead="landscape"] .plate figure[data-slot="wide"]{grid-area:2/3;--cap:62svh}
+.spread:is([data-lead="portrait"],[data-lead="square"]){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr)}
+.spread:is([data-lead="portrait"],[data-lead="square"]) .notes{grid-area:1/1/3/2}
+.spread:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="lead"]{grid-area:1/2/3/3;--cap:82svh}
+.spread:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="small"]{grid-column:3;grid-row:1;--cap:40svh}
+.spread:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="wide"]{grid-column:3;--cap:40svh}
+@media(max-width:650px){
+.spread[data-lead="landscape"] .plate figure[data-slot="lead"] :is(img,.empty){aspect-ratio:1.55}
+.spread:is([data-lead="portrait"],[data-lead="square"]){grid-template-columns:minmax(0,.2fr) minmax(0,1.2fr) minmax(0,1fr)}
+}
+@media(max-width:700px){
+.spread.reading[data-lead] .notes{grid-area:1/1/2/4;position:static;max-height:45vh}
+.spread.reading[data-lead="landscape"] .plate figure[data-slot="lead"]{grid-row:2}
+.spread.reading[data-lead="landscape"] .plate figure[data-slot]:not([data-slot="lead"]){grid-row:3}
+.spread.reading:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="lead"]{grid-row:2/4}
+.spread.reading:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="small"]{grid-row:2}
+.spread.reading:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="wide"]{grid-row:3}
+}

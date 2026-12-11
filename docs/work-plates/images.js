@@ -215,13 +215,13 @@ window.workPlateImages = {
     ]
   },
   "two-rocks": {
-    "01-process": [
-      "two-rocks/01-process/01-development-1.jpg"
-    ],
+    "01-process": [],
     "02-research": [
       "two-rocks/02-research/01-development-2.jpg",
       "two-rocks/02-research/02-development-3.jpg",
-      "two-rocks/02-research/03-development-4.jpg"
+      "two-rocks/02-research/03-development-4.jpg",
+      "two-rocks/02-research/04-development-1.jpg",
+      "two-rocks/02-research/05-communication-interface.jpg"
     ],
     "03-finished": [
       "two-rocks/03-finished/01-installation-1.jpg",
@@ -230,3 +230,4 @@ window.workPlateImages = {
     ]
   }
 };
+window.workPlateSizes = {"daybed/01-process/01-doorway-view.jpg": [962, 1440], "daybed/03-finished/01-installation.jpg": [1021, 1440], "lichen-clock/01-process/01-boulder-extraction.jpg": [768, 1024], "lichen-clock/02-research/01-specimen-and-label.jpg": [960, 1280], "lichen-clock/03-finished/01-martigny.jpg": [2000, 1429], "low-arch/01-process/01-exhibition-view.jpg": [1440, 1080], "low-arch/03-finished/01-low-arch-in-foreground.jpg": [1440, 1080], "primitive-tools/01-process/01-vessel.jpg": [2000, 1333], "primitive-tools/03-pieces/vessel/01-vessel-close.jpg": [2000, 1333], "primitive-tools/03-pieces/adze/01-adze-suspended.jpg": [1333, 2000], "primitive-tools/03-pieces/axe/01-axe-head-in-the-incubator.jpg": [2000, 2000], "sundby-portals/01-process/01-applying-eelgrass.jpg": [2000, 1500], "sundby-portals/03-pieces/sea/01-sculpture-09.jpg": [1333, 2000], "sundby-portals/03-pieces/sky/01-sculpture-05.jpg": [1333, 2000], "sundby-portals/03-pieces/soil/01-installation-3.jpg": [1333, 2000], "three-body-arch/01-process/01-stage-one-production.jpg": [1080, 1440], "three-body-arch/03-finished/01-finished-work.jpg": [962, 1440], "trumpet/03-finished/01-horn-and-low-arch-installation.jpg": [1440, 1080], "two-rocks/02-research/01-development-2.jpg": [1440, 1440], "two-rocks/03-finished/01-installation-1.jpg": [1600, 2000]};

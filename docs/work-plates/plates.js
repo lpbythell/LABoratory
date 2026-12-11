@@ -1,4 +1,42 @@
 const assetBase = new URL('.', document.currentScript.src);
+// Frames follow the photos: each frame takes the shape of its first image,
+// and the spread is laid out around the lead (portrait, square or landscape).
+const frameSizes = window.workPlateSizes || {};
+const shapeOf = r => r < 0.85 ? 'portrait' : r < 1.2 ? 'square' : 'landscape';
+const clampRatio = (r, lo, hi) => Math.min(hi, Math.max(lo, r));
+function fitImage(img) {
+  const fig = img.closest('figure[data-slot]');
+  if (!fig || !img.naturalWidth) return;
+  const frame = parseFloat(fig.style.getPropertyValue('--ratio')) || 1;
+  img.classList.toggle('off-shape', shapeOf(img.naturalWidth / img.naturalHeight) !== shapeOf(frame));
+}
+function arrange(project, figs) {
+  const spread = project.querySelector('.spread');
+  const lead = figs['01-process'] || figs['03-finished'] || figs['02-research'];
+  if (!lead) return;
+  const place = () => {
+    const shape = shapeOf(lead._ratio || 2.35);
+    spread.dataset.lead = shape;
+    spread.dataset.leadAlbum = Object.keys(figs).find(k => figs[k] === lead);
+    for (const [section, fig] of Object.entries(figs)) {
+      const slot = fig === lead ? 'lead' : section === '02-research' ? 'small' : 'wide';
+      const r = fig._ratio || (slot === 'small' ? 1 : 2);
+      const ratio = r;  // no cropping: the frame is the photo's own shape
+      fig.dataset.slot = slot;
+      fig.style.setProperty('--ratio', ratio.toFixed(3));
+      const img = fig.querySelector('img');
+      if (img) fitImage(img);
+    }
+  };
+  for (const fig of Object.values(figs)) {
+    const size = frameSizes[fig._first];
+    if (size) { fig._ratio = size[0] / size[1]; continue; }
+    const probe = new Image();
+    probe.onload = () => { fig._ratio = probe.naturalWidth / probe.naturalHeight; place(); };
+    probe.src = new URL(fig._first, assetBase);
+  }
+  place();
+}
 const sections = ['01-process','02-research','03-finished'];
 const labels = ['Process','Research plate','Finished work'];
 function button(label, action, title) {
@@ -39,16 +77,19 @@ for (const project of document.querySelectorAll('[data-project]')) {
     toggle.querySelector('small').textContent = opened ? 'Close text −' : 'Project text +';
   });
   const rendered = document.createDocumentFragment();
+  const figs = {};
   sections.forEach((section,i)=>{
     const files = window.workPlateImages[slug][section];
     if (!files.length) return;
     const fig = document.createElement('figure');
+    figs[section] = fig; fig._first = files[0]; fig.dataset.album = section;
     const label = i === 0 ? project.dataset.opening : labels[i];
     const caption = document.createElement('figcaption');
 
     if (files.length) {
       const image = document.createElement('img');
       image.loading = 'lazy';
+      image.addEventListener('load', () => fitImage(image));
       const stage = document.createElement('button');
       stage.className = 'frame';
       stage.setAttribute('aria-label','Open '+name+' · '+label);
@@ -169,4 +210,5 @@ for (const project of document.querySelectorAll('[data-project]')) {
     rendered.append(row);
   }
   project.querySelector('.plate').replaceChildren(rendered);
+  arrange(project, figs);
 }
