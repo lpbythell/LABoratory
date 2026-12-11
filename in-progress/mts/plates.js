@@ -62,20 +62,33 @@ function sequence(files, name, render) {
   show(0);
   return {tray, show};
 }
-// A tiled archive: square tiles that open full size, uncropped, in the viewer
-function renderTiles(project, name, files) {
+// A tiled archive, like the Body page: slide mounts with an archive number, shuffled on every visit
+function renderTiles(project, name, files, thumbs) {
+  const frame = document.createElement('div');
+  frame.className = 'tiles-frame';
   const grid = document.createElement('div');
   grid.className = 'tiles';
-  files.forEach((file, index) => {
+  const order = files.map((f, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const shown = order.map(i => files[i]);
+  const label = i => String(i + 1).padStart(3, '0');
+  order.forEach((i, at) => {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'tile';
-    tile.setAttribute('aria-label', 'Open ' + name + ' · image ' + (index + 1) + ' of ' + files.length);
+    tile.setAttribute('aria-label', name + ', ' + label(i) + '. Enlarge');
+    const glass = document.createElement('span');
+    glass.className = 'glass';
     const img = document.createElement('img');
     img.loading = 'lazy';
-    img.src = new URL(file, assetBase);
-    img.alt = window.mtsCaptions[file] || name;
-    tile.append(img);
+    img.decoding = 'async';
+    img.alt = '';
+    img.src = new URL((thumbs && thumbs[i]) || files[i], assetBase);
+    glass.append(img);
+    const no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = label(i);
+    tile.append(glass, no);
     tile.onclick = () => {
       const dialog = document.createElement('dialog');
       const heading = document.createElement('h2');
@@ -85,16 +98,16 @@ function renderTiles(project, name, files) {
       header.append(heading, button('Close ×', () => dialog.close()));
       const large = document.createElement('img');
       const detail = document.createElement('p');
-      const viewer = sequence(files, name, f => {
+      const viewer = sequence(shown, name, (f, k) => {
         large.src = new URL(f, assetBase);
-        large.alt = window.mtsCaptions[f] || name;
-        detail.textContent = window.mtsCaptions[f] || '';
+        large.alt = name + ' ' + label(order[k]);
+        detail.textContent = label(order[k]) + (window.mtsCaptions[f] ? ' · ' + window.mtsCaptions[f] : '');
       });
-      viewer.show(index);
+      viewer.show(at);
       dialog.append(header, large, viewer.tray, detail);
-      dialog.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft') viewer.tray.querySelector('button')?.click();
-        if (e.key === 'ArrowRight') [...viewer.tray.querySelectorAll('button')].pop()?.click();
+      dialog.addEventListener('keydown', ev => {
+        if (ev.key === 'ArrowLeft') viewer.tray.querySelector('button')?.click();
+        if (ev.key === 'ArrowRight') [...viewer.tray.querySelectorAll('button')].pop()?.click();
       });
       document.body.append(dialog);
       dialog.addEventListener('close', () => { dialog.remove(); tile.focus(); }, { once: true });
@@ -102,7 +115,8 @@ function renderTiles(project, name, files) {
     };
     grid.append(tile);
   });
-  project.querySelector('.plate').replaceChildren(grid);
+  frame.append(grid);
+  project.querySelector('.plate').replaceChildren(frame);
 }
 for (const project of document.querySelectorAll('[data-project]')) {
   const slug = project.dataset.project;
@@ -118,7 +132,7 @@ for (const project of document.querySelectorAll('[data-project]')) {
     toggle.setAttribute('aria-expanded', String(opened));
     toggle.querySelector('small').textContent = opened ? 'Close text −' : 'Project text +';
   });
-  if (window.workPlateImages[slug].tiles) { renderTiles(project, name, window.workPlateImages[slug].tiles); continue; }
+  if (window.workPlateImages[slug].tiles) { renderTiles(project, name, window.workPlateImages[slug].tiles, window.workPlateImages[slug].thumbs); continue; }
   const rendered = document.createDocumentFragment();
   const figs = {};
   sections.forEach((section,i)=>{
