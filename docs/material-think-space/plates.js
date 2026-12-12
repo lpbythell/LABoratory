@@ -63,7 +63,7 @@ function sequence(files, name, render) {
   return {tray, show};
 }
 // A tiled archive, like the Body page: slide mounts with an archive number, shuffled on every visit
-function renderTiles(project, name, files, thumbs) {
+function renderTiles(project, name, files, thumbs, numbers) {
   const frame = document.createElement('div');
   frame.className = 'tiles-frame';
   const grid = document.createElement('div');
@@ -71,7 +71,7 @@ function renderTiles(project, name, files, thumbs) {
   const order = files.map((f, i) => i);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const shown = order.map(i => files[i]);
-  const label = i => String(i + 1).padStart(3, '0');
+  const label = i => (numbers && numbers[i]) || String(i + 1).padStart(3, '0');
   order.forEach((i, at) => {
     const tile = document.createElement('button');
     tile.type = 'button';
@@ -132,7 +132,7 @@ for (const project of document.querySelectorAll('[data-project]')) {
     toggle.setAttribute('aria-expanded', String(opened));
     toggle.querySelector('small').textContent = opened ? 'Close text −' : 'Project text +';
   });
-  if (window.workPlateImages[slug].tiles) { renderTiles(project, name, window.workPlateImages[slug].tiles, window.workPlateImages[slug].thumbs); continue; }
+  if (window.workPlateImages[slug].tiles) { renderTiles(project, name, window.workPlateImages[slug].tiles, window.workPlateImages[slug].thumbs, window.workPlateImages[slug].numbers); continue; }
   const rendered = document.createDocumentFragment();
   const figs = {};
   sections.forEach((section,i)=>{
