@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Louis Alderson-Bythell (LAB) · LVBoratory</title><meta name="description" content="Louis Alderson-Bythell (LAB) is an artist, sculptor and design researcher working with living matter, lichen, craft and AI. Sculpture, writing, workshops and the Material Think Space studio archive."><meta name="author" content="Louis Alderson-Bythell"><link rel="canonical" href="https://lvboratory.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Louis Alderson-Bythell (LAB)"><meta property="og:title" content="Louis Alderson-Bythell (LAB) · LVBoratory"><meta property="og:description" content="Louis Alderson-Bythell (LAB) is an artist, sculptor and design researcher working with living matter, lichen, craft and AI. Sculpture, writing, workshops and the Material Think Space studio archive."><meta property="og:url" content="https://lvboratory.com/"><meta property="og:image" content="https://lvboratory.com/LVBoratory-Sculpture/media/about-portrait.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lvboratory.com/#website","url":"https://lvboratory.com/","name":"LVBoratory","alternateName":["LABoratory","Louis Alderson-Bythell"],"publisher":{"@id":"https://lvboratory.com/#louis"},"about":{"@id":"https://lvboratory.com/#louis"}},{"@type":"Person","@id":"https://lvboratory.com/#louis","name":"Louis Alderson-Bythell","alternateName":["LAB","LVBoratory"],"url":"https://lvboratory.com/","image":"https://lvboratory.com/LVBoratory-Sculpture/media/about-portrait.jpg","jobTitle":"Artist and design researcher","description":"Artist, sculptor and design researcher working with living matter, lichen, craft and AI. Taught MA students at the Royal College of Art 2018–2025. PhD candidate at IED Turin.","email":"mailto:louis@lvboratory.com","sameAs":["https://www.instagram.com/__l.a.b__/","https://uk.linkedin.com/in/louis-alderson-bythell-a53b46161"]}]}</script><link rel="stylesheet" href="entrance/site.css?v=connect-1"><link rel="stylesheet" href="entrance/navigation.css?v=archive-nav-1">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Louis Alderson-Bythell (LAB) · LVBoratory</title><meta name="description" content="Louis Alderson-Bythell (LAB) is an artist, sculptor and design researcher working with living matter, lichen, craft and AI. Sculpture, writing, workshops and the Material Think Space studio archive."><meta name="author" content="Louis Alderson-Bythell"><link rel="canonical" href="https://lvboratory.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Louis Alderson-Bythell (LAB)"><meta property="og:title" content="Louis Alderson-Bythell (LAB) · LVBoratory"><meta property="og:description" content="Louis Alderson-Bythell (LAB) is an artist, sculptor and design researcher working with living matter, lichen, craft and AI. Sculpture, writing, workshops and the Material Think Space studio archive."><meta property="og:url" content="https://lvboratory.com/"><meta property="og:image" content="https://lvboratory.com/LVBoratory-Sculpture/media/about-portrait.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lvboratory.com/#website","url":"https://lvboratory.com/","name":"LVBoratory","alternateName":["LABoratory","Louis Alderson-Bythell"],"publisher":{"@id":"https://lvboratory.com/#louis"},"about":{"@id":"https://lvboratory.com/#louis"}},{"@type":"Person","@id":"https://lvboratory.com/#louis","name":"Louis Alderson-Bythell","alternateName":["LAB","LVBoratory"],"url":"https://lvboratory.com/","image":"https://lvboratory.com/LVBoratory-Sculpture/media/about-portrait.jpg","jobTitle":"Artist and design researcher","description":"Artist, sculptor and design researcher working with living matter, lichen, craft and AI. Taught MA students at the Royal College of Art 2018–2025. PhD candidate at IED Turin.","email":"mailto:louis@lvboratory.com","sameAs":["https://www.instagram.com/__l.a.b__/","https://uk.linkedin.com/in/louis-alderson-bythell-a53b46161"]}]}</script><link rel="stylesheet" href="entrance/site.css?v=film-1"><link rel="stylesheet" href="entrance/navigation.css?v=archive-nav-1">
 <script src="entrance/hoverfly-head.js?v=compound-eyes-2"></script><script src="entrance/stone-mesh.js"></script>
 <script src="entrance/obligation-house.js?v=rustico-barn"></script>
 <script src="entrance/stone.js"></script>
@@ -130,13 +130,23 @@ const contentsByWorld=[
 ];
 const orbitText=ring.querySelector('.orbit-title text');
 const posters=['sculpture','obligations','mts','aid','olombria','lab-body-material'];
-const films=['LVBoratory-Sculpture/media/lichen-clock.mp4','entrance/clips/Architectureofobligationsloadingscreenvid.mov','entrance/clips/mts.mp4','entrance/clips/neocouture.mp4','entrance/clips/olombria.mp4','entrance/clips/stretchframe.mp4'];
-let activeOrb=null, arrivalTimer=0;
+// Small square web copies of each orb's film, made by the Homepage build (Pages/00 Homepage/00_Page build/copy_to_site.py).
+const films=['sculpture','obligations','mts','writing','collaborations','body'].map(name=>'entrance/clips/web/'+name+'.mp4');
+// One video per orb, loaded ahead once the orbs arrive, so hovering starts the film straight away.
+let videos=null;
+function loadFilms(){
+  if(videos)return videos;
+  videos=films.map(src=>{const v=video.cloneNode();v.src=src;v.preload='auto';v.hidden=true;portal.append(v);return v});
+  video.remove();
+  return videos;
+}
+let activeOrb=null, arrivalTimer=0, shownAt=0;
 function showPortal(orb){
   if(activeOrb===orb)return;
   activeOrb=orb;
-  video.pause();
-  video.hidden=true;
+  shownAt=performance.now();
+  if(videos)videos.forEach(v=>{v.pause();v.hidden=true});
+  portal.classList.remove('film');
   portal.hidden=!orb;
   ring.classList.toggle('previewing',Boolean(orb));
   if(!orb){window.drawPortalGlass?.();caption.textContent='';orbitText.textContent='';contents.replaceChildren();portal.removeAttribute('href');return}
@@ -170,9 +180,11 @@ function showPortal(orb){
   caption.getAnimations().forEach(animation=>animation.cancel());
   if(!paused)caption.animate([{opacity:0},{opacity:1}],{duration:320});
   if(films[world] && !paused){
-    if(video.getAttribute('src')!==films[world])video.src=films[world];
-    video.hidden=false;
-    video.play().catch(()=>{if(activeOrb===orb)video.hidden=true});
+    const film=loadFilms()[world];
+    film.currentTime=0;
+    film.hidden=false;
+    portal.classList.add('film');
+    film.play().catch(()=>{if(activeOrb===orb){film.hidden=true;portal.classList.remove('film')}});
   }
   paintPortal();
   dirty=true;
@@ -189,10 +201,24 @@ function paintPortal(){
   context.clearRect(0,0,size,size);
   context.drawImage(source,(source.width-crop)/2,(source.height-crop)/2,crop,crop,0,0,size,size);
 }
-for(const orb of grid.querySelectorAll('.orb')){
-  orb.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')showPortal(orb)});
+const orbs=[...grid.querySelectorAll('.orb')].sort((a,b)=>a.parentElement.dataset.world-b.parentElement.dataset.world);
+let hoveredOrb=null, lastTouch=performance.now();
+for(const orb of orbs){
+  orb.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hoveredOrb=orb;showPortal(orb)}});
+  orb.addEventListener('pointerleave',()=>{if(hoveredOrb===orb)hoveredOrb=null});
   orb.addEventListener('focus',()=>showPortal(orb));
 }
+// When nobody is choosing an orb, the portal moves on through them by itself: each film shows for about
+// five seconds, and the rotation waits a second after any movement, scroll or key.
+for(const name of ['pointermove','pointerdown','wheel','touchstart','keydown','scroll'])
+  addEventListener(name,()=>{lastTouch=performance.now()},{passive:true});
+setInterval(()=>{
+  const now=performance.now();
+  if(paused||document.hidden||!activeOrb||!grid.classList.contains('materialised'))return;
+  if(hoveredOrb||orbs.includes(document.activeElement))return;
+  if(now-lastTouch<1000||now-shownAt<5000)return;
+  showPortal(orbs[(orbs.indexOf(activeOrb)+1)%orbs.length]);
+},250);
 document.addEventListener('keydown',event=>{if(event.key==='Escape')showPortal(null)});
 let introCancelled=false;
 for(const name of ['wheel','touchstart','pointerdown','keydown']){

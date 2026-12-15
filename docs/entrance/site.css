@@ -143,3 +143,6 @@ header.site-bar.rail .project-contents{font:400 14px/1.35 Helvetica,Arial,sans-s
   .home-connect>div{animation-delay:.22s}
 }
 @keyframes connect-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* While a film plays in the portal, show only the film: not the object or its poster underneath. */
+.portal.film canvas,.portal.film::before{visibility:hidden}
