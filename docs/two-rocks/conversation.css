@@ -16,3 +16,11 @@
 .talk-weather i{font-style:normal;font-family:Georgia,serif;font-size:.95rem;color:#171717;margin-right:.15rem}
 .talk-key{font-size:.78rem;color:#6b6b6b;margin:.8rem 0 0}
 @media(max-width:640px){.talk-pair{grid-template-columns:minmax(0,1fr)}}
+.talk-mini{margin:0;align-self:start;min-width:0}
+.spread[data-lead] .talk-mini{grid-column:3;grid-row:2}
+.spread[data-lead="landscape"] .talk-mini{grid-column:3;grid-row:3}
+.talk-mini-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.talk-mini canvas{display:block;width:100%;height:auto;background:#fbfbf8}
+.talk-mini figcaption{display:block;font-size:.8rem;color:#6b6b6b;margin-top:.35rem;text-align:left;font-variant-numeric:tabular-nums}
+.talk-mini figcaption a{color:#171717}
+@media(max-width:700px){.spread[data-lead] .talk-mini{grid-column:1/4;grid-row:auto}}

@@ -56,5 +56,28 @@ fetch(new URL('conversation.json',base)).then(r=>r.json()).then(data=>{
   box.querySelector('.talk-who').textContent=`${data.names[last.sender]} to ${data.names[1-last.sender]}, ${fmtDate(last.date)}`;
   box.querySelector('.talk-weather').innerHTML=[['S',last.S],['W',last.W],['F',last.F],['H',last.H]].map(([k,v])=>`<span><i>${k}</i>${v??'–'}</span>`).join('');
   box.hidden=false}
+
+ // A small version under the photographs, replaying the years on a loop so it reads as a conversation still going
+ const spread=document.querySelector('[data-project="two-rocks"] .spread');
+ if(spread&&!spread.querySelector('.talk-mini')){
+  const fig=document.createElement('figure');fig.className='talk-mini';
+  fig.innerHTML='<div class="talk-mini-pair"><canvas width="360" height="360" aria-hidden="true"></canvas><canvas width="360" height="360" aria-hidden="true"></canvas></div><figcaption><a href="#conversation">The conversation</a> · <span class="talk-mini-year"></span></figcaption>';
+  spread.append(fig);
+  const mc=[...fig.querySelectorAll('canvas')].map(c=>c.getContext('2d')),year=fig.querySelector('.talk-mini-year'),S=360;
+  const dayMarks=(ctx,listener,i)=>{if(D[i][0]===listener)return;const other=1-listener,r=rng(i+7),u=D[i][5];
+   for(const kind of marks(i,r)){let q,pal;const roll=r();
+    if(roll<u){q=pointIn(other,r);pal=PAL[other]}else if(roll<u+(1-u)*.75){q=pointIn(listener,r);pal=PAL[listener]}else{q=[.1+r()*.8,.1+r()*.8];pal=PAL[2]}
+    draw(ctx,kind,q[0]*S,q[1]*S,S,r,1,pal)}ctx.globalAlpha=1};
+  const still=()=>{for(const l of[0,1])paint(mc[l].canvas,l,D.length-1);year.textContent=dateOf(D.length-1).slice(0,4)};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){still()}else{
+   let i=0,hold=0,visible=true;const per=Math.ceil(D.length/(22*60));   // one pass through the years in about 22 seconds
+   new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(fig);
+   const frame=()=>{requestAnimationFrame(frame);if(!visible||document.hidden)return;
+    if(hold>0){hold--;if(!hold){for(const c of mc)c.clearRect(0,0,S,S);i=0}return}
+    for(const c of mc){c.fillStyle='rgba(251,251,248,.006)';c.fillRect(0,0,S,S)}   // old marks weather away
+    for(let k=0;k<per&&i<D.length;k++,i++)for(const l of[0,1])dayMarks(mc[l],l,i);
+    year.textContent=dateOf(Math.min(i,D.length-1)).slice(0,4);
+    if(i>=D.length)hold=240};
+   requestAnimationFrame(frame)}}
 }).catch(()=>{root.querySelector('.talk-note').textContent='The conversation could not be loaded just now.'});
 })();
