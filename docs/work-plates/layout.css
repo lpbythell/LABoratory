@@ -108,7 +108,7 @@ footer{padding:1.5rem 3vw;border-top:1px solid #ddd}
 .spread[data-lead] .plate figure[data-slot] img.off-shape{object-fit:contain;background:#f4f4f2}
 .spread[data-lead="landscape"] .plate figure[data-slot="lead"]{grid-area:1/2/2/4;width:100%}
 .spread[data-lead="landscape"] .plate figure[data-slot="lead"] :is(img,.empty){aspect-ratio:var(--opening-ratio,var(--ratio));object-position:var(--opening-focus,50% 50%)}
-.spread[data-lead="landscape"] .plate figure[data-slot="small"]{grid-area:2/2;transform:translateX(-50%);width:min(100%,calc(46svh * var(--ratio)))}
+.spread[data-lead="landscape"] .plate figure[data-slot="small"]{grid-area:2/2;transform:none;width:min(100%,calc(46svh * var(--ratio)));justify-self:end}
 .spread[data-lead="landscape"] .plate figure[data-slot="wide"]{grid-area:2/3;--cap:62svh}
 .spread:is([data-lead="portrait"],[data-lead="square"]){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr)}
 .spread:is([data-lead="portrait"],[data-lead="square"]) .notes{grid-area:1/1/3/2}
@@ -127,3 +127,9 @@ footer{padding:1.5rem 3vw;border-top:1px solid #ddd}
 .spread.reading:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="small"]{grid-row:2}
 .spread.reading:is([data-lead="portrait"],[data-lead="square"]) .plate figure[data-slot="wide"]{grid-row:3}
 }
+
+/* Keep the full height of both rocks in the portrait album. */
+[data-project="two-rocks"] .spread[data-lead] .plate figure[data-album="03-finished"][data-slot] img { object-fit: contain; }
+
+/* Pictures never run into the text column: the small frame stays inside its own column */
+.spread[data-lead] .plate figure[data-slot]{transform:none}
