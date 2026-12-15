@@ -3,9 +3,12 @@
    understood ones settle on the other stone's form, in its colours; misunderstood ones on its own form,
    or nowhere. Built by tools/two-rocks/two_rocks.py; see the working note in the vault. */
 (() => {
+// On the Two Rocks page: the full conversation in #conversation. On the Sculpture page: a small version
+// under the Two Rocks photographs, replaying the years on a loop, linking to the full one.
 const root = document.getElementById('conversation');
-if (!root || root.dataset.ready) return;
-root.dataset.ready = '1';
+const spread = root ? null : document.querySelector('[data-project="two-rocks"] .spread');
+if (!(root||spread) || document.documentElement.dataset.rocksReady) return;
+document.documentElement.dataset.rocksReady = '1';
 const base = new URL('.', document.currentScript.src);
 // Outlines traced from Louis's photographs of the two stones. Pendle (Lancashire): the sandy boulder with
 // Lecidea lithophila, orange with black fruiting dots. Valais (Swiss): the dark boulder with Rhizocarpon geographicum.
@@ -43,6 +46,7 @@ const fmtDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numer
 fetch(new URL('conversation.json',base)).then(r=>r.json()).then(data=>{
  D=data.days; const start=Date.parse(data.start+'T00:00:00Z');
  const dateOf=i=>new Date(start+i*864e5).toISOString().slice(0,10);
+ if(spread){mini(dateOf);return}
  const cv=[root.querySelector('[data-listener="0"]'),root.querySelector('[data-listener="1"]')];
  const range=root.querySelector('input[type=range]'),when=root.querySelector('.talk-date');
  range.max=D.length-1;range.value=D.length-1;range.hidden=false;
@@ -57,11 +61,10 @@ fetch(new URL('conversation.json',base)).then(r=>r.json()).then(data=>{
   box.querySelector('.talk-weather').innerHTML=[['S',last.S],['W',last.W],['F',last.F],['H',last.H]].map(([k,v])=>`<span><i>${k}</i>${v??'–'}</span>`).join('');
   box.hidden=false}
 
- // A small version under the photographs, replaying the years on a loop so it reads as a conversation still going
- const spread=document.querySelector('[data-project="two-rocks"] .spread');
- if(spread&&!spread.querySelector('.talk-mini')){
+}).catch(()=>{const n=root&&root.querySelector('.talk-note');if(n)n.textContent='The conversation could not be loaded just now.'});
+function mini(dateOf){{
   const fig=document.createElement('figure');fig.className='talk-mini';
-  fig.innerHTML='<div class="talk-mini-pair"><canvas width="360" height="360" aria-hidden="true"></canvas><canvas width="360" height="360" aria-hidden="true"></canvas></div><figcaption><a href="#conversation">The conversation</a> · <span class="talk-mini-year"></span></figcaption>';
+  fig.innerHTML='<div class="talk-mini-pair"><canvas width="360" height="360" aria-hidden="true"></canvas><canvas width="360" height="360" aria-hidden="true"></canvas></div><figcaption><a href="two-rocks.html#conversation">The conversation</a> · <span class="talk-mini-year"></span></figcaption>';
   spread.append(fig);
   const mc=[...fig.querySelectorAll('canvas')].map(c=>c.getContext('2d')),year=fig.querySelector('.talk-mini-year'),S=360;
   const dayMarks=(ctx,listener,i)=>{if(D[i][0]===listener)return;const other=1-listener,r=rng(i+7),u=D[i][5];
@@ -78,6 +81,5 @@ fetch(new URL('conversation.json',base)).then(r=>r.json()).then(data=>{
     for(let k=0;k<per&&i<D.length;k++,i++)for(const l of[0,1])dayMarks(mc[l],l,i);
     year.textContent=dateOf(Math.min(i,D.length-1)).slice(0,4);
     if(i>=D.length)hold=240};
-   requestAnimationFrame(frame)}}
-}).catch(()=>{root.querySelector('.talk-note').textContent='The conversation could not be loaded just now.'});
+   requestAnimationFrame(frame)}}}
 })();
