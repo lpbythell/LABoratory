@@ -96,7 +96,8 @@
     if (!size) return;
     if(canvas.width!==size || canvas.height!==size) canvas.width=canvas.height=size;
     gl.viewport(0,0,size,size);
-    const playing=!video.hidden && !video.parentElement.hidden && video.readyState>=2;
+    const video=document.querySelector('.portal video:not([hidden])');   // one film per orb; draw whichever is showing
+    const playing=!!video && !video.parentElement.hidden && video.readyState>=2;
     if(playing && (video.currentTime!==lastTime || video.currentSrc!==lastSource)) {
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video);
       lastTime=video.currentTime;
